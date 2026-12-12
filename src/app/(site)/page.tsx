@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight, ArrowRight, MapPin, Clock, Phone } from "lucide-react";
+import { ArrowDown, CalendarCheck, CheckCircle2, Clock, MapPin, MessageCircle, Phone, ShoppingBag, Sparkles, Video } from "lucide-react";
 import { img } from "@/lib/images";
 import { Btn } from "@/components/ui/Btn";
 import { Marquee } from "@/components/motion/Marquee";
@@ -10,11 +9,8 @@ import { MethodSteps } from "@/components/sections/MethodSteps";
 import { CTABand } from "@/components/sections/CTABand";
 import { FAQList } from "@/components/sections/FAQList";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
-import { Needs } from "@/components/ui/Needs";
-import { pillars, homeAskYourself, hubItems, faqs, testimonialsPlaceholder } from "@/lib/content";
-import { articles } from "@/lib/articles";
-import { business, bookHref, formatHour, METHOD_DEFINITION } from "@/lib/site";
-import { funnel } from "@/lib/funnel";
+import { pillars, faqs } from "@/lib/content";
+import { business, bookHref, formatHour } from "@/lib/site";
 import { getHours } from "@/lib/server/squareLive";
 import { Storefronts } from "@/components/shop/Storefronts";
 import { JsonLd } from "@/components/JsonLd";
@@ -25,54 +21,33 @@ export const metadata: Metadata = {
 };
 
 /**
- * Three ways into the H.A.I.R. Wellness Method. Professional Education and Speaking cards were
- * replaced at Iisha's request (2026-11-08); those pages relaunch later.
+ * Home page = a "choose your path" front door (Iisha, Dec 2026). Visitors come for one of three
+ * reasons, so the hero names all three and the page walks down them in order:
+ *   I. In Salon   (new clients start with the discovery call; returning clients book themselves)
+ *   II. Masterclass (its landing page holds the registration form; no date or time, Iisha's rule)
+ *   III. Shop     (the existing shop)
+ * Each section links to its full page. The top nav is unchanged.
  */
-const arms = [
-  {
-    n: "I",
-    title: "Client Programs",
-    sub: "Personalized hair wellness & scalp care",
-    body: "For healthy hair you want to keep healthy, and for thinning, shedding or an unhappy scalp. Begin with a complimentary discovery call, then a microscopic scalp analysis and a plan built from the inside out.",
-    href: "/client-programs",
-    cta: "Explore client programs",
-    image: "scalp-ritual",
-    alt: "A client relaxing during a scalp care ritual at the shampoo bowl",
-    position: undefined as string | undefined,
-  },
-  {
-    n: "II",
-    title: "The 30-Day Program",
-    sub: `${funnel.pilot.format} · Pilot ${funnel.pilot.when}`,
-    body: `${funnel.pilot.name} Four weeks, four phases, and one new relationship with your hair. Founding seats are open now.`,
-    href: "/hair-love/30-days",
-    cta: "See the 30-day program",
-    image: "funnel-community",
-    alt: "A woman smiling as she joins a live virtual hair wellness class from home",
-    position: "22% 50%",
-  },
-  {
-    n: "III",
-    title: "Learn & The Hub",
-    sub: "Free education, guides & tools",
-    body: "The Hair Wellness Library, the free Hair Health Red Flags checklist, Iisha's guides, and curated tools, so you keep learning and caring for your hair between visits.",
-    href: "/learn",
-    cta: "Start learning",
-    image: "funnel-routine",
-    alt: "Hands gently combing through natural hair during an at-home hair care routine",
-    position: "70% 45%",
-  },
+const paths = [
+  { n: "I", id: "in-salon", title: "In Salon", line: "Discovery calls & booking", Icon: Sparkles },
+  { n: "II", id: "masterclass", title: "Masterclass", line: "Free live class with Iisha", Icon: Video },
+  { n: "III", id: "shop", title: "Shop", line: "Products Iisha trusts", Icon: ShoppingBag },
+];
+
+const masterclassPoints = [
+  "The connection between your hair, your habits and your overall wellness",
+  "What healthy hair really requires, beyond products and styling",
+  "Live on Zoom with Iisha, free to attend",
 ];
 
 export default async function HomePage() {
   const { hours } = await getHours();
   const homeFaqs = faqs[0].items.slice(0, 4).concat(faqs[1].items.slice(0, 1));
-  const featured = hubItems.filter((h) => ["Radiance Rewired", "Hair Health Red Flags Checklist", "The H.A.I.R. Circle"].includes(h.name));
   return (
     <>
       <JsonLd data={graph(faqNode(homeFaqs, "/"))} />
 
-      {/* ============ HERO ============ */}
+      {/* ============ HERO: choose your path ============ */}
       <section className="relative overflow-hidden bg-bone">
         <div aria-hidden="true" className="absolute inset-y-0 right-0 hidden w-[38%] bg-mist lg:block" />
         <div className="container-x relative grid items-center gap-14 pb-20 pt-32 lg:min-h-[100svh] lg:grid-cols-12 lg:gap-10 lg:pb-14 lg:pt-32">
@@ -85,24 +60,27 @@ export default async function HomePage() {
               Where hair, health <span className="italic-accent text-amethyst">&amp; education</span> connect.
             </h1>
             <p className="mt-8 max-w-xl text-lede text-plum-700 rise" style={{ ["--d" as string]: 3 }}>
-              I&apos;m Iisha C. Silver, Hair Wellness Coach, Educator, and creator of <span className="text-plum-900">the H.A.I.R. Wellness Method™</span>. I help you understand what your scalp has been trying to tell you and confidently care for your hair.
+              I&apos;m Iisha C. Silver, Hair Wellness Coach, Educator, and creator of <span className="text-plum-900">the H.A.I.R. Wellness Method™</span>. What brings you here today?
             </p>
-            <div className="mt-10 flex flex-wrap gap-3 rise" style={{ ["--d" as string]: 4 }}>
-              <Btn href={bookHref} size="lg">Request a complimentary discovery call</Btn>
-              <Btn href="/scalp-check" variant="outline" size="lg">Take the Scalp Self-Check</Btn>
-            </div>
-            <dl className="mt-14 grid max-w-xl grid-cols-3 gap-6 border-t border-plum-800/10 pt-8 rise" style={{ ["--d" as string]: 5 }}>
-              {[
-                ["15 min", "Complimentary discovery call"],
-                ["Microscopic", "Scalp & wellness analysis"],
-                ["In studio", "or virtual, anywhere"],
-              ].map(([k, v]) => (
-                <div key={k}>
-                  <dt className="font-display text-[1.3rem] leading-none text-plum-900 sm:text-[1.7rem]">{k}</dt>
-                  <dd className="mt-2 text-[0.82rem] leading-snug text-plum-700">{v}</dd>
-                </div>
+            <nav aria-label="Choose your path" className="mt-9 grid max-w-xl gap-3 sm:grid-cols-3 rise" style={{ ["--d" as string]: 4 }}>
+              {paths.map(({ n, id, title, line, Icon }) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  className="group flex items-center gap-4 rounded-card border border-plum-800/15 bg-paper px-5 py-4 transition-[border-color,background,color] duration-500 hover:border-plum-900 hover:bg-plum-900 hover:text-bone sm:flex-col sm:items-start sm:gap-3 sm:px-5 sm:py-5"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-mist text-amethyst transition-colors duration-500 group-hover:bg-bone/10 group-hover:text-brass-soft">
+                    <Icon className="h-5 w-5" aria-hidden="true" strokeWidth={1.5} />
+                  </span>
+                  <span className="flex-1">
+                    <span className="block font-display text-[0.95rem] italic text-brass-deep group-hover:text-brass-soft">{n}.</span>
+                    <span className="block font-display text-[1.55rem] leading-tight">{title}</span>
+                    <span className="mt-1 block text-[0.8rem] leading-snug text-plum-700 group-hover:text-lilac">{line}</span>
+                  </span>
+                  <ArrowDown className="h-4 w-4 shrink-0 transition-transform duration-500 group-hover:translate-y-1 sm:hidden" aria-hidden="true" strokeWidth={1.5} />
+                </a>
               ))}
-            </dl>
+            </nav>
           </div>
           <div className="relative mx-auto w-full max-w-[26rem] lg:col-span-5 lg:col-start-8 lg:max-w-[min(30rem,62svh)]">
             <div aria-hidden="true" className="arch absolute -right-4 top-6 -bottom-4 left-4 border border-brass/60" />
@@ -125,6 +103,91 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ============ I. IN SALON ============ */}
+      <section id="in-salon" className="scroll-mt-24 bg-paper py-24 sm:py-32" aria-labelledby="salon-title">
+        <div className="container-x grid items-center gap-16 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <PhotoSlot src={img("consultation")} alt="Iisha in her white coat during a scalp consultation with a smiling client in the studio" label="Consultation in the studio" ratio="aspect-[4/5]" shape="arch" parallax={6} />
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <SectionHead
+              id="salon-title"
+              eyebrow="I. In Salon"
+              title={<>Personalized hair wellness <span className="italic-accent text-amethyst">in the studio.</span></>}
+              lede="Microscopic scalp analysis, scalp care and a plan built around you, in Richmond's West End or virtually."
+            />
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              <div className="flex flex-col rounded-card border border-plum-800/12 bg-bone p-7" data-reveal>
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-plum-900 text-brass-soft"><MessageCircle className="h-5 w-5" aria-hidden="true" strokeWidth={1.5} /></span>
+                <p className="eyebrow mt-5 text-amethyst">New here?</p>
+                <h3 className="mt-2 font-display text-[1.7rem] leading-tight text-plum-900">Start with a discovery call</h3>
+                <p className="mt-3 flex-1 text-[0.95rem] text-plum-700">Every new client begins with a complimentary 15-minute conversation. Share a few details and Iisha will personally reach out to schedule it.</p>
+                <Btn href={bookHref} className="mt-6 w-full">Request a call</Btn>
+              </div>
+              <div className="flex flex-col rounded-card border border-plum-800/12 bg-bone p-7" data-reveal>
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-mist text-amethyst"><CalendarCheck className="h-5 w-5" aria-hidden="true" strokeWidth={1.5} /></span>
+                <p className="eyebrow mt-5 text-amethyst">Returning client?</p>
+                <h3 className="mt-2 font-display text-[1.7rem] leading-tight text-plum-900">Book your next visit</h3>
+                <p className="mt-3 flex-1 text-[0.95rem] text-plum-700">Welcome back. Choose your service and pick the time that works for you.</p>
+                <Btn href="/book?service=all" variant="outline" className="mt-6 w-full">Book now</Btn>
+              </div>
+            </div>
+            <div className="mt-8" data-reveal><Btn href="/client-programs" variant="text">Services, prices &amp; how it works</Btn></div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ II. MASTERCLASS ============ */}
+      <section id="masterclass" className="relative scroll-mt-24 overflow-hidden bg-plum-950 py-24 text-bone sm:py-32" aria-labelledby="masterclass-title">
+        <div className="container-x grid items-center gap-16 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <SectionHead
+              tone="dark"
+              id="masterclass-title"
+              eyebrow="II. Masterclass · free live Zoom class"
+              title={<>The H.A.I.R. Shift <span className="italic-accent text-brass-soft">Masterclass</span></>}
+              lede="Join Iisha for a free live class on what healthy hair really requires, beyond products and styling."
+            />
+            <p className="mt-6 font-display text-[1.5rem] italic text-brass-soft" data-reveal>Think Differently. Care Differently.</p>
+            <ul className="mt-8 space-y-4" data-reveal>
+              {masterclassPoints.map((p) => (
+                <li key={p} className="flex items-start gap-3 text-[1rem] text-lilac">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brass-soft" aria-hidden="true" strokeWidth={1.5} />
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-10 flex flex-wrap items-center gap-3" data-reveal>
+              <Btn href="/masterclass#register" variant="light" size="lg">Reserve your free seat</Btn>
+              <Btn href="/masterclass" variant="outline-light" size="lg">About the class</Btn>
+            </div>
+          </div>
+          <div className="relative lg:col-span-5 lg:col-start-8">
+            <div aria-hidden="true" className="arch absolute -left-4 top-6 -bottom-4 right-4 border border-brass/50" />
+            <PhotoSlot src={img("funnel-community")} alt="A woman smiling as she joins a live virtual hair wellness class from home" label="Joining the live class" shape="arch" ratio="aspect-[4/5]" position="68% 45%" parallax={6} />
+          </div>
+        </div>
+      </section>
+
+      {/* ============ III. SHOP ============ */}
+      <section id="shop" className="scroll-mt-24 bg-mist py-24 sm:py-32" aria-labelledby="shop-title">
+        <div className="container-x">
+          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+            <SectionHead
+              id="shop-title"
+              eyebrow="III. Shop"
+              title={<>Shop the products <span className="italic-accent text-amethyst">Iisha trusts.</span></>}
+              lede="Order in-salon haircare online and pick it up at the studio, or shop her favorite topicals, home wellness tools, and supplements."
+            />
+            <div className="flex flex-wrap gap-3" data-reveal>
+              <Btn href="/shop#salon">Shop in-salon products</Btn>
+              <Btn href="/shop" variant="outline">Visit the shop</Btn>
+            </div>
+          </div>
+          <div className="mt-14"><Storefronts /></div>
+        </div>
+      </section>
+
       {/* Motto marquee */}
       <div className="border-y border-plum-800/10 bg-paper py-6 font-display text-[clamp(1.6rem,1.1rem+1.6vw,2.6rem)] italic text-plum-800">
         <Marquee
@@ -132,90 +195,6 @@ export default async function HomePage() {
           separator={<ICMark className="h-6 w-auto text-brass" title="" />}
         />
       </div>
-
-      {/* ============ PROBLEM ============ */}
-      <section className="bg-bone py-24 sm:py-36" aria-labelledby="ask-title">
-        <div className="container-x grid items-center gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <PhotoSlot src={img("consultation")} alt="A smiling client during a hair and scalp consultation in the studio" label="Consultation in the studio" ratio="aspect-[4/5]" parallax={6} />
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <SectionHead
-              id="ask-title"
-              eyebrow="Beyond the good hair day"
-              title={<>Your relationship with your hair deserves <span className="italic-accent text-amethyst">more than a good hair day.</span></>}
-              lede="Whether you want to keep healthy hair healthy, prevent problems before they start, or you're noticing shedding, thinning, or an unhappy scalp, your hair is telling you something. With the right guidance, you can understand it and care for it with confidence."
-            />
-            <p className="eyebrow mt-12 text-brass-deep" data-reveal>Ask yourself</p>
-            <ul className="mt-4 divide-y divide-plum-800/10 border-y border-plum-800/10">
-              {homeAskYourself.map((q) => (
-                <li key={q} className="flex gap-5 py-4" data-reveal>
-                  <span className="mt-[0.7rem] h-1.5 w-1.5 shrink-0 rounded-full bg-brass" aria-hidden="true" />
-                  <p className="font-display text-[1.35rem] leading-snug text-plum-900">{q}</p>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10 flex flex-wrap items-center gap-6" data-reveal>
-              <Btn href={bookHref}>Request a complimentary discovery call</Btn>
-              <Btn href="/client-programs" variant="text">How client programs work</Btn>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============ THREE PATHS ============ */}
-      <section className="bg-paper py-24 sm:py-36" aria-labelledby="paths-title">
-        <div className="container-x">
-          <SectionHead
-            id="paths-title"
-            align="center"
-            eyebrow="One signature method · three ways in"
-            title={<>The H.A.I.R. Wellness Method, <span className="italic-accent text-amethyst">in the studio, online, and at your own pace.</span></>}
-            lede={METHOD_DEFINITION}
-          />
-          <div className="mt-20 grid gap-10 lg:grid-cols-3 lg:gap-8">
-            {arms.map((a, i) => (
-              <Link key={a.title} href={a.href} className={`group block ${i === 1 ? "lg:mt-16" : ""}`}>
-                <PhotoSlot src={img(a.image)} alt={a.alt} label={a.title} shape="arch" ratio="aspect-[4/5]" position={a.position} sizes="(min-width: 1024px) 30vw, 100vw" />
-                <div className="mt-8" data-reveal>
-                  <p className="font-display text-[1.1rem] italic text-brass-deep">{a.n}.</p>
-                  <h3 className="mt-1 font-display text-[2.3rem] leading-tight text-plum-900 transition-colors group-hover:text-amethyst">{a.title}</h3>
-                  <p className="eyebrow mt-2 text-amethyst">{a.sub}</p>
-                  <p className="mt-4 text-plum-700">{a.body}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 font-sans text-[0.72rem] font-medium uppercase tracking-[0.16em] text-plum-900">
-                    {a.cta}
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true" strokeWidth={1.5} />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============ THE METHOD ============ */}
-      <section className="bg-plum-950 py-24 text-bone sm:py-36" aria-labelledby="method-title">
-        <div className="container-x">
-          <div className="mb-16 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <SectionHead
-              tone="dark"
-              id="method-title"
-              eyebrow="Signature method"
-              title={<>Healthy <span className="italic-accent text-brass-soft">Awareness</span> Is Rare.</>}
-              lede="Healthy hair isn't luck, and it isn't one product. Four guided phases take you from questions to confident care, whether you're maintaining, preventing, or recovering."
-            />
-            <div data-reveal><Btn href="/the-hair-method" variant="outline-light">Explore the method</Btn></div>
-          </div>
-          <MethodSteps
-            pillars={pillars}
-            tone="dark"
-            image={{ src: img("scalp-closeup"), alt: "Hands gently parting healthy coily hair to show the scalp", label: "Scalp analysis detail" }}
-          />
-          <p className="mt-16 text-center font-display text-[clamp(1.8rem,1.3rem+1.8vw,3rem)] italic text-lilac" data-reveal>
-            Embrace <span className="text-brass-soft">·</span> Understand <span className="text-brass-soft">·</span> Confidently Care
-          </p>
-        </div>
-      </section>
 
       {/* ============ MEET IISHA ============ */}
       <section className="bg-bone py-24 sm:py-36" aria-labelledby="meet-title">
@@ -241,111 +220,27 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ============ PROOF ============ */}
-      <section className="bg-paper py-24 sm:py-36" aria-labelledby="proof-title">
+      {/* ============ THE METHOD ============ */}
+      <section className="bg-plum-950 py-24 text-bone sm:py-36" aria-labelledby="method-title">
         <div className="container-x">
-          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <div className="mb-16 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <SectionHead
-              id="proof-title"
-              eyebrow="Resilience with receipts"
-              title={<>Hair wellness is a journey. <span className="italic-accent text-amethyst">Every step, documented.</span></>}
-              lede="Progress photos at every check-in, shared only with permission, so you can see the change for yourself."
+              tone="dark"
+              id="method-title"
+              eyebrow="Signature method"
+              title={<>Healthy <span className="italic-accent text-brass-soft">Awareness</span> Is Rare.</>}
+              lede="Healthy hair isn't luck, and it isn't one product. Four guided phases take you from questions to confident care, whether you're maintaining, preventing, or recovering."
             />
-            <div data-reveal><Needs>Client-consented progress photos</Needs></div>
+            <div data-reveal><Btn href="/the-hair-method" variant="outline-light">Explore the method</Btn></div>
           </div>
-          <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {["Week 1", "Week 8", "Month 6", "Year 1"].map((w, wi) => (
-              <div key={w}>
-                <PhotoSlot src={img(`progress-${wi + 1}`)} ratio="aspect-square" label={`Client progress, ${w}`} alt={`Client hair wellness progress, ${w}`} />
-                <p className="eyebrow mt-3 text-amethyst">{w}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 text-[0.82rem] text-plum-700">Individual results vary. Photos shared with each client&apos;s written permission.</p>
-          <div className="mt-20 grid gap-10 lg:grid-cols-3">
-            {testimonialsPlaceholder.map((t) => (
-              <figure key={t.detail} className="border-t border-plum-800/15 pt-8" data-reveal>
-                <span className="font-display text-5xl leading-none text-brass" aria-hidden="true">&ldquo;</span>
-                <blockquote className="mt-2 font-display text-[1.35rem] italic leading-snug text-plum-900/70">{t.quote}</blockquote>
-                <figcaption className="eyebrow mt-6 text-plum-700">{t.name} · {t.detail}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============ THE HUB ============ */}
-      <section className="bg-bone py-24 sm:py-36" aria-labelledby="hub-title">
-        <div className="container-x grid items-center gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <SectionHead
-              id="hub-title"
-              eyebrow="The Hub"
-              title={<>Everything for your journey, <span className="italic-accent text-amethyst">in one place.</span></>}
-              lede="Iisha's guides, the membership, supplements, tools, and professional haircare, all thoughtfully curated so you keep growing between visits."
-            />
-            <ul className="mt-10 divide-y divide-plum-800/10 border-y border-plum-800/10">
-              {featured.map((h) => (
-                <li key={h.name} data-reveal>
-                  <a href={h.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-6 py-5">
-                    <span>
-                      <span className="eyebrow text-amethyst">{h.type}</span>
-                      <span className="mt-1 block font-display text-[1.6rem] leading-tight text-plum-900 group-hover:text-amethyst">{h.name}</span>
-                    </span>
-                    <span className="flex items-center gap-4">
-                      <span className="font-display text-xl text-plum-700">{h.price}</span>
-                      <ArrowUpRight className="h-4 w-4 text-plum-900" aria-hidden="true" strokeWidth={1.5} />
-                      <span className="sr-only">(opens in a new tab)</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10" data-reveal><Btn href="/hub">Visit The Hub</Btn></div>
-          </div>
-          <div className="lg:col-span-5 lg:col-start-8">
-            <PhotoSlot src={img("product-shelf")} alt="Curated haircare and scalp-care tools on a studio shelf" label="Studio product shelf" shape="arch" ratio="aspect-[4/5]" parallax={6} />
-          </div>
-        </div>
-      </section>
-
-      {/* ============ SHOP ============ */}
-      <section className="bg-mist py-24 sm:py-36" aria-labelledby="shop-title">
-        <div className="container-x">
-          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <SectionHead
-              id="shop-title"
-              eyebrow="The shop"
-              title={<>Shop the products <span className="italic-accent text-amethyst">Iisha trusts.</span></>}
-              lede="Order in-salon haircare online and pick it up at the studio, or shop her favorite topicals, home wellness tools, and supplements."
-            />
-            <div className="flex flex-wrap gap-3" data-reveal>
-              <Btn href="/shop#salon">Shop in-salon products</Btn>
-              <Btn href="/shop" variant="outline">Visit the shop</Btn>
-            </div>
-          </div>
-          <div className="mt-14"><Storefronts /></div>
-        </div>
-      </section>
-
-      {/* ============ LEARN ============ */}
-      <section className="bg-paper py-24 sm:py-36" aria-labelledby="learn-title">
-        <div className="container-x">
-          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <SectionHead id="learn-title" eyebrow="Class is in session" title={<>The Hair Wellness <span className="italic-accent text-amethyst">Library</span></>} lede="Straight answers to the questions Iisha hears every week, backed by dermatology sources." />
-            <div data-reveal><Btn href="/learn" variant="outline">All articles</Btn></div>
-          </div>
-          <div className="mt-14 grid gap-px overflow-hidden rounded-card border border-plum-800/10 bg-plum-800/10 lg:grid-cols-3">
-            {articles.slice(0, 3).map((a) => (
-              <Link key={a.slug} href={`/learn/${a.slug}`} className="group flex flex-col bg-paper p-8 transition-colors hover:bg-bone sm:p-10" data-reveal="fade">
-                <span className="eyebrow text-amethyst">{a.category} · {a.minutes} min read</span>
-                <h3 className="mt-5 flex-1 font-display text-[1.75rem] leading-snug text-plum-900 group-hover:text-amethyst">{a.title}</h3>
-                <span className="mt-8 inline-flex items-center gap-2 font-sans text-[0.72rem] font-medium uppercase tracking-[0.16em] text-plum-900">
-                  Read <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" strokeWidth={1.5} />
-                </span>
-              </Link>
-            ))}
-          </div>
+          <MethodSteps
+            pillars={pillars}
+            tone="dark"
+            image={{ src: img("scalp-closeup"), alt: "Hands gently parting healthy coily hair to show the scalp", label: "Scalp analysis detail" }}
+          />
+          <p className="mt-16 text-center font-display text-[clamp(1.8rem,1.3rem+1.8vw,3rem)] italic text-lilac" data-reveal>
+            Embrace <span className="text-brass-soft">·</span> Understand <span className="text-brass-soft">·</span> Confidently Care
+          </p>
         </div>
       </section>
 

@@ -50,7 +50,7 @@ const nextConfig: NextConfig = {
       // (/start is NOT redirected: it is the business-card QR welcome page, src/app/(site)/start.)
       { source: "/discovery", destination: "/book", permanent: false },
       // Latest newsletter (update when the next issue ships)
-      { source: "/newsletter", destination: "/newsletter/2026-11", permanent: false },
+      { source: "/newsletter", destination: "/newsletter/2026-12", permanent: false },
     ];
   },
   async rewrites() {
