@@ -153,9 +153,10 @@ export const nav = [
   { label: "Client Programs", href: "/client-programs" },
   // "For Stylists" (/professional-education) and "Speaking" (/speaking) are paused until Iisha relaunches them (her request, 2026-11-08).
   { label: "Learn", href: "/learn" },
-  { label: "The Hub", href: "/hub" },
+  // "The Hub" removed from the menu (Iisha, 2026-12-13: redundant with Shop). /hub still exists; it may become the client portal entry later.
   { label: "Shop", href: "/shop" },
   { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 /** The one canonical definition sentence — repeated verbatim site-wide for entity clarity (GEO). */

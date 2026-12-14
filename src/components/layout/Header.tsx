@@ -150,7 +150,7 @@ export function Header({ mark }: { mark: React.ReactNode }) {
       >
         <div className="container-x flex h-full flex-col overflow-y-auto pb-10 pt-28">
           <ul className="flex flex-col">
-            {[{ label: "Home", href: "/" }, ...nav, { label: "FAQ", href: "/faq" }, { label: "Contact", href: "/contact" }].map((n, i) => (
+            {[{ label: "Home", href: "/" }, ...nav.filter((n) => n.href !== "/contact"), { label: "FAQ", href: "/faq" }, { label: "Contact", href: "/contact" }].map((n, i) => (
               <li key={n.href} style={{ transitionDelay: open ? `${60 + i * 40}ms` : "0ms" }} className={`transition-[opacity,transform] duration-700 ease-[var(--ease-lens)] ${open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}>
                 <Link href={n.href} tabIndex={open ? 0 : -1} className="block border-b border-plum-900/10 py-3.5 font-display text-[2.1rem] leading-none">
                   {n.label}

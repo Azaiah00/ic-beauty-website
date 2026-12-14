@@ -8,7 +8,6 @@ import { CTABand } from "@/components/sections/CTABand";
 import { Btn } from "@/components/ui/Btn";
 import { img } from "@/lib/images";
 import { products } from "@/lib/products";
-import { funnel } from "@/lib/funnel";
 import { JsonLd } from "@/components/JsonLd";
 import { graph, breadcrumb } from "@/lib/schema";
 import { shareMeta } from "@/lib/share";
@@ -26,15 +25,15 @@ export const metadata: Metadata = {
 
 const jump = [
   { href: "#salon", t: "In-salon products" },
-  { href: "#picks", t: "Topicals & home maintenance" },
+  // Topicals and supplements tabs removed (Iisha, 2026-12-13): all three jumped to the same section.
   { href: "#picks", t: "Home wellness tools" },
-  { href: "#picks", t: "Supplements" },
   { href: "#guides", t: "Guides & membership" },
 ];
 
 export default function ShopPage() {
   const free = products.filter((p) => p.freeHref);
-  const paid = products.filter((p) => !p.freeHref);
+  // The H.A.I.R. Circle membership is off the shop for now (Iisha, 2026-12-13); the recovery-client portal comes later.
+  const paid = products.filter((p) => !p.freeHref && p.slug !== "hair-circle");
   return (
     <>
       <JsonLd data={graph(breadcrumb([{ name: "Shop", path: "/shop" }]))} />
@@ -104,7 +103,7 @@ export default function ShopPage() {
       <section aria-labelledby="paid-title" className="bg-bone py-20 lg:py-28">
         <div className="container-x">
           <SectionHead id="paid-title" eyebrow="Go deeper" title={<>Guides, sessions &amp; <span className="italic-accent text-amethyst">membership.</span></>} />
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
+          <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {paid.map((p) => (
               <Link key={p.slug} href={p.redirectTo ?? `/shop/${p.slug}`} className="group flex flex-col overflow-hidden rounded-card border border-plum-800/10 bg-paper transition hover:border-amethyst" data-reveal>
                 <span className="relative block aspect-[4/3] overflow-hidden bg-sand">
@@ -130,13 +129,8 @@ export default function ShopPage() {
         </div>
       </section>
 
-      <CTABand
-        title={<>30 Days to a New Love Story <span className="italic-accent text-brass-soft">with Your H.A.I.R.</span></>}
-        body="Iisha's virtual education program. The pilot runs in February 2027, and founding seats are limited."
-        primary={{ href: `${funnel.basePath}/30-days`, label: "See the program" }}
-        secondary={{ href: funnel.basePath, label: "Start with the free checklist" }}
-        image="funnel-routine"
-      />
+      {/* The 30 Days program banner is off the shop for now (Iisha, 2026-12-13). */}
+      <CTABand />
     </>
   );
 }

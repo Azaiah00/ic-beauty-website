@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Check, ArrowRight } from "lucide-react";
+import { Check } from "lucide-react";
 import { img } from "@/lib/images";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionHead } from "@/components/sections/SectionHead";
@@ -8,8 +7,6 @@ import { MethodSteps } from "@/components/sections/MethodSteps";
 import { CTABand } from "@/components/sections/CTABand";
 import { Disclaimer } from "@/components/sections/Disclaimer";
 import { Btn } from "@/components/ui/Btn";
-import { Needs } from "@/components/ui/Needs";
-import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { pillars } from "@/lib/content";
 import { METHOD_DEFINITION, bookHref } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
@@ -33,12 +30,6 @@ const differences = [
   { old: "One product for everyone", now: "A personalized plan built around your hair, your body, and your budget" },
   { old: "You leave dependent on the salon", now: "You leave knowing how to care for your crown yourself" },
   { old: "Shame and guessing", now: "Compassion, education, and progress you can see" },
-];
-
-const rooms = [
-  { t: "For clients", d: "The full H.A.I.R. experience: discovery call, microscopic scalp analysis, personalized plan, and progress check-ins.", href: "/client-programs", c: "Client Programs", image: "consultation", pos: undefined as string | undefined },
-  { t: "In 30 days", d: "30 Days to a New Love Story with Your H.A.I.R.: a virtual program that applies the method across four weeks and four phases.", href: "/hair-love/30-days", c: "The 30-day program", image: "funnel-community", pos: "22% 50%" },
-  { t: "At your own pace", d: "The Hair Wellness Library, free guides, and The Hub, so you keep learning and caring for your hair between visits.", href: "/learn", c: "Learn", image: "funnel-routine", pos: "70% 45%" },
 ];
 
 export default function MethodPage() {
@@ -90,7 +81,6 @@ export default function MethodPage() {
         <div className="container-x">
           <div className="mb-16">
             <SectionHead tone="dark" id="phases-title" eyebrow="The four phases" title={<>History. Analysis. Inside-out. <span className="italic-accent text-brass-soft">Restore.</span></>} />
-            <p className="mt-5" data-reveal><Needs tone="light">Draft phase names · Iisha to confirm</Needs></p>
           </div>
           <MethodSteps pillars={pillars} tone="dark" image={{ src: img("consultation"), alt: "A client during her hair and scalp consultation", label: "Consultation" }} />
           <p className="mt-16 text-center font-display text-[clamp(1.8rem,1.3rem+1.8vw,3rem)] italic text-lilac" data-reveal>
@@ -99,22 +89,10 @@ export default function MethodPage() {
         </div>
       </section>
 
-      <section className="bg-bone py-24 sm:py-32" aria-labelledby="ways-title">
+      <section className="bg-bone py-24 sm:py-32" aria-label="About the method">
         <div className="container-x">
-          <SectionHead id="ways-title" align="center" eyebrow="One method · three ways in" title={<>Experience it in the studio, <span className="italic-accent text-amethyst">online, or at your own pace.</span></>} />
-          <div className="mt-16 grid gap-10 lg:grid-cols-3">
-            {rooms.map((w) => (
-              <Link key={w.t} href={w.href} className="group block">
-                <PhotoSlot src={img(w.image)} alt={w.c} label={w.c} shape="arch" ratio="aspect-[4/5]" position={w.pos} sizes="(min-width: 1024px) 30vw, 100vw" />
-                <div className="mt-7" data-reveal>
-                  <h3 className="font-display text-[2rem] text-plum-900 group-hover:text-amethyst">{w.t}</h3>
-                  <p className="mt-3 text-plum-700">{w.d}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 font-sans text-[0.72rem] font-medium uppercase tracking-[0.16em] text-plum-900">{w.c} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" strokeWidth={1.5} /></span>
-                </div>
-              </Link>
-            ))}
-          </div>
-          <div className="mx-auto mt-24 max-w-3xl">
+          {/* "One method · three ways in" removed (Iisha, 2026-12-13: repeats what is already on the page). */}
+          <div className="mx-auto max-w-3xl">
             <SectionHead align="center" eyebrow="Quick answers" title="About the method" />
             <div className="mt-10 divide-y divide-plum-800/10 border-y border-plum-800/10">
               {methodFaq.map((f) => (

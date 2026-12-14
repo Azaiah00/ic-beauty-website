@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, Clock, Check, ShieldAlert } from "lucide-react";
+import { Clock, Check, ShieldAlert } from "lucide-react";
 import { img } from "@/lib/images";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionHead } from "@/components/sections/SectionHead";
@@ -9,9 +9,8 @@ import { FAQList } from "@/components/sections/FAQList";
 import { Disclaimer } from "@/components/sections/Disclaimer";
 import { Btn } from "@/components/ui/Btn";
 import { Needs } from "@/components/ui/Needs";
-import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { GrowthCycle } from "@/components/motion/GrowthCycle";
-import { clientOffers, familyClasses, askYourself, faqs, pillars } from "@/lib/content";
+import { clientOffers, askYourself, faqs, pillars } from "@/lib/content";
 import { bookHref, business } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 import { graph, breadcrumb, faqNode, serviceNode } from "@/lib/schema";
@@ -52,9 +51,10 @@ export default async function ClientProgramsPage() {
       {/* Two steps */}
       <section className="bg-paper py-24 sm:py-32" aria-labelledby="start-title">
         <div className="container-x">
-          <SectionHead id="start-title" eyebrow="Here's how to get started" title={<>Two simple steps <span className="italic-accent text-amethyst">to real answers.</span></>} lede="You never pay for more than you need. The discovery call tells us both whether a full consultation is the right next step." />
-          <div className="mt-16 grid gap-6 lg:grid-cols-2">
-            {clientOffers.slice(0, 2).map((o, i) => (
+          <SectionHead id="start-title" eyebrow="Here's how to get started" title={<>Every journey starts <span className="italic-accent text-amethyst">with one conversation.</span></>} lede="You never pay for more than you need. The discovery call tells us both whether a full consultation is the right next step." />
+          {/* Phase 2 is not on the front end: every client starts with the discovery call (Iisha, 2026-12-13). */}
+          <div className="mt-16 grid max-w-3xl gap-6">
+            {clientOffers.slice(0, 1).map((o, i) => (
               <article key={o.id} className={`relative flex flex-col rounded-card p-9 sm:p-12 ${i === 0 ? "bg-plum-950 text-bone" : "border border-plum-800/12 bg-bone"}`} data-reveal>
                 <div className="flex items-baseline justify-between">
                   <p className={`eyebrow ${i === 0 ? "text-brass-soft" : "text-amethyst"}`}>{o.kicker}</p>
@@ -144,7 +144,7 @@ export default async function ClientProgramsPage() {
                 <h3 className="mt-4 font-display text-[2rem] leading-tight text-plum-900">{o.name}</h3>
                 <p className="mt-2 text-[0.88rem] text-plum-700">{o.audience}</p>
                 <p className="mt-4 flex-1 text-plum-700">{o.description}</p>
-                <p className="mt-7 font-display text-[1.6rem] text-plum-900">{o.price || <Needs>Confirm price</Needs>}</p>
+                {o.price ? <p className="mt-7 font-display text-[1.6rem] text-plum-900">{o.price}</p> : null}
                 <div className="mt-6"><Btn href={o.cta.href} variant="outline">{o.cta.label}</Btn></div>
               </article>
             ))}
@@ -191,44 +191,13 @@ export default async function ClientProgramsPage() {
         </div>
       </section>
 
-      {/* Family classes */}
-      <section id="classes" className="scroll-mt-24 bg-bone py-24 sm:py-32" aria-labelledby="family-title">
-        <div className="container-x grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
-              <SectionHead id="family-title" eyebrow="Hands-on classes for families" title={<>Teach a man to fish, <span className="italic-accent text-amethyst">he eats for life.</span></>} lede="Every class includes take-home material and a product kit so you can put your new skills to use right away." />
-              <div className="mt-9" data-reveal><Btn href="/book?type=class">Request a class seat</Btn></div>
-              <div className="mt-12">
-                <PhotoSlot src={img("parent-child")} shape="arch" ratio="aspect-[4/5]" label="Parent and child wash day" alt="A mother gently detangling her daughter's natural coily hair" />
-              </div>
-            </div>
-          </div>
-          <div className="divide-y divide-plum-800/10 lg:col-span-6 lg:col-start-7">
-            {familyClasses.map((c, i) => (
-              <article key={c.name} className="py-10 first:pt-0" data-reveal>
-                <p className="font-display text-[1.1rem] italic text-brass-deep">Class {["I", "II", "III"][i]}</p>
-                <h3 className="mt-2 font-display text-[2.3rem] leading-tight text-plum-900">{c.name}</h3>
-                <p className="mt-4 text-plum-700">{c.blurb}</p>
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {c.learn.map((l) => (
-                    <li key={l} className="rounded-pill border border-plum-800/15 px-3.5 py-1.5 text-[0.86rem] text-plum-800">{l}</li>
-                  ))}
-                </ul>
-                <p className="mt-6"><Needs>Confirm price + next date</Needs></p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Family classes section removed (Iisha, 2026-12-13: old class information). */}
 
       {/* FAQ */}
       <section className="bg-paper py-24 sm:py-32" aria-labelledby="cfaq-title">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHead id="cfaq-title" eyebrow="Hair recovery FAQ" title="Honest answers" />
-            <a href="https://form.jotform.com/232350414294046" target="_blank" rel="noopener noreferrer" className="link-underline mt-8 inline-flex items-center gap-2 font-sans text-[0.75rem] font-medium uppercase tracking-[0.14em] text-amethyst" data-reveal>
-              Phase 2 intake form <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" strokeWidth={1.5} />
-            </a>
           </div>
           <div className="lg:col-span-8">
             <FAQList items={recoveryFaq} />

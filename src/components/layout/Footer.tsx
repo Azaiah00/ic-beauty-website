@@ -26,7 +26,7 @@ export async function Footer() {
         <div className="lg:col-span-5">
           <p className="eyebrow text-brass-soft">The H.A.I.R. Letter</p>
           <p className="mt-4 max-w-md font-display text-[2.3rem] leading-[1.08] text-bone">
-            Healthy awareness is rare. <span className="italic-accent text-brass-soft">Get yours weekly.</span>
+            Healthy awareness is rare. <span className="italic-accent text-brass-soft">Get yours monthly.</span>
           </p>
           <p className="mt-4 max-w-md text-[0.98rem] text-lilac/85">Scalp-care tips, class dates, and first access to new openings. Class is in session.</p>
           <div className="mt-6 max-w-md">
@@ -47,7 +47,7 @@ export async function Footer() {
           <div>
             <p className="eyebrow text-lilac/75">Explore</p>
             <ul className="mt-4 space-y-2.5">
-              {nav.map((n) => (
+              {nav.filter((n) => n.href !== "/contact").map((n) => (
                 <li key={n.href}><Link className="link-underline text-bone/85 hover:text-bone" href={n.href}>{n.label}</Link></li>
               ))}
             </ul>
