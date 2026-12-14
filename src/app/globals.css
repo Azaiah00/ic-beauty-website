@@ -163,3 +163,16 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Sticky section tabs (Shop, Hub) sit under the fixed header, and slide up into its place
+   when the header hides on scroll, in step with the header's own 300ms slide. */
+.sticky-subnav {
+  top: 84px;
+  transition: top 300ms ease-out;
+}
+:root[data-header="hidden"] .sticky-subnav {
+  top: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticky-subnav { transition: none; }
+}

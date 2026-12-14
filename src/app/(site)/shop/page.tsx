@@ -54,7 +54,7 @@ export default function ShopPage() {
         </div>
       </PageHero>
 
-      <nav aria-label="Shop sections" className="sticky top-[84px] z-30 border-y border-plum-800/10 bg-bone/90 backdrop-blur-md">
+      <nav aria-label="Shop sections" className="sticky-subnav sticky z-30 border-y border-plum-800/10 bg-bone/90 backdrop-blur-md">
         <ul className="container-x flex gap-8 overflow-x-auto py-3.5 font-sans text-[0.7rem] font-medium uppercase tracking-[0.18em]" data-scroll-inner>
           {jump.map((j) => (
             <li key={j.t} className="shrink-0"><a href={j.href} className="link-underline whitespace-nowrap text-plum-800">{j.t}</a></li>

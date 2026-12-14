@@ -66,7 +66,7 @@ export default function HubPage() {
         <Btn href="/shop" variant="outline">Shop products</Btn>
       </PageHero>
 
-      <nav aria-label="Hub sections" className="sticky top-[84px] z-30 border-b border-plum-800/10 bg-bone/90 backdrop-blur-md">
+      <nav aria-label="Hub sections" className="sticky-subnav sticky z-30 border-b border-plum-800/10 bg-bone/90 backdrop-blur-md">
         <ul className="container-x flex gap-8 overflow-x-auto py-3.5 font-sans text-[0.7rem] font-medium uppercase tracking-[0.18em]" data-scroll-inner>
           {[...groups.map((g) => ({ id: g.id, t: g.title.split(" ")[0].replace(",", "") })), { id: "shop", t: "Shop" }].map((g) => (
             <li key={g.id} className="shrink-0"><a href={`#${g.id}`} className="link-underline text-plum-800">{g.t}</a></li>

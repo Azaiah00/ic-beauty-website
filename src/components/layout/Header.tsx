@@ -65,6 +65,12 @@ export function Header({ mark }: { mark: React.ReactNode }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Tell the page whether the header is showing, so sticky section tabs (Shop, Hub) can slide
+  // up into the header's place instead of leaving an empty gap above them.
+  useEffect(() => {
+    document.documentElement.dataset.header = hidden && !open ? "hidden" : "shown";
+  }, [hidden, open]);
+
   // Route change: always bring the header back.
   useEffect(() => {
     hiddenRef.current = false;
