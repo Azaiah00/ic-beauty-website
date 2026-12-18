@@ -58,12 +58,12 @@ export const FORMS: Record<string, FormDef> = {
       paragraphs: [
         "Here's your copy of <strong>Hair Health Red Flags Most People Ignore</strong>, plus your free bonus, <strong>The Scalp-Calm Kitchen</strong>.",
         "Set aside five quiet minutes, go through it honestly, and tally your score. Your hair has been talking. This is how you start listening.",
-        `When you're ready for the next step, <strong>${funnel.pilot.name}</strong> is my virtual program starting ${funnel.pilot.when}. Founding seats are limited.`,
+        "When you're ready for the next step, join me for <strong>The H.A.I.R. Shift Masterclass</strong>, my free live class on Zoom.",
       ],
       cta: { label: "Download your checklist", href: U(funnel.leadMagnet.file) },
       links: [
         { label: "Download the bonus: The Scalp-Calm Kitchen", href: U(funnel.bonus.file) },
-        { label: "See the 30-day program", href: U("/hair-love/30-days") },
+        { label: "Save your seat for the masterclass", href: U("/masterclass") },
       ],
     }),
   },
