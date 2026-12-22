@@ -27,6 +27,7 @@ import { SITE_URL, business } from "@/lib/site";
 import { Avatar, Ring, AreaChart, DotBar, Bars, TZ } from "./ui";
 import { CommunityView, COMMUNITY_VIEWS, isCommunityView } from "./community";
 import { communityNeeds } from "@/lib/server/community/admin";
+import { CHECKIN_FORM, RATINGS } from "@/lib/circleCheckin";
 
 export const metadata: Metadata = { title: "Owner dashboard", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -44,6 +45,7 @@ const ICONS: Record<string, typeof Sparkles> = {
   newsletter: Newspaper,
   masterclass: Video,
   "masterclass-gift": Gift,
+  "circle-checkin": Sprout,
 };
 
 /** Icons for the Community group (keys are the ?view= values). */
@@ -113,7 +115,42 @@ function Contact({ s }: { s: Submission }) {
   );
 }
 
-function Person({ s, back, showForm, connected }: { s: Submission; back: string; showForm: boolean; connected: boolean }) {
+/** For a Circle check-in: this member's Before and Day 90 scores side by side (latest of each, matched by email). */
+function CheckinProgress({ s, all }: { s: Submission; all: Submission[] }) {
+  const mine = all.filter((x) => x.form === CHECKIN_FORM && x.email && x.email.toLowerCase() === s.email.toLowerCase());
+  const latest = (stage: string) => mine.filter((x) => x.data["check-in"] === stage).sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
+  const before = latest("Before the program");
+  const day90 = latest("Day 90");
+  if (!before && !day90) return null;
+  const n = (x: Submission | undefined, k: string) => (x && x.data[k] ? Number(x.data[k]) : NaN);
+  return (
+    <div className="mt-4 overflow-x-auto rounded-2xl bg-bone/70 p-4">
+      <p className="text-[0.72rem] font-medium uppercase tracking-[0.14em] text-plum-700">Progress</p>
+      <table className="mt-2 w-full text-[0.92rem]">
+        <thead>
+          <tr className="text-left text-[0.75rem] uppercase tracking-[0.1em] text-plum-700">
+            <th className="py-1.5 pr-3 font-medium"></th><th className="px-2 font-medium">Before</th><th className="px-2 font-medium">Day 90</th><th className="px-2 font-medium">Change</th>
+          </tr>
+        </thead>
+        <tbody>
+          {RATINGS.map((r) => {
+            const b = n(before, r.key), d = n(day90, r.key), diff = d - b;
+            return (
+              <tr key={r.key} className="border-t border-plum-800/8">
+                <td className="py-1.5 pr-3 text-plum-700">{r.short}</td>
+                <td className="px-2 text-ink">{Number.isNaN(b) ? "–" : b}</td>
+                <td className="px-2 text-ink">{Number.isNaN(d) ? "–" : d}</td>
+                <td className={`px-2 font-medium ${Number.isNaN(diff) ? "text-plum-700" : diff > 0 ? "text-sage" : diff < 0 ? "text-[#b4533c]" : "text-plum-700"}`}>{Number.isNaN(diff) ? "–" : diff > 0 ? `+${diff}` : diff}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function Person({ s, back, showForm, connected, all }: { s: Submission; back: string; showForm: boolean; connected: boolean; all: Submission[] }) {
   const def = FORMS[s.form];
   const Icon = ICONS[s.form] ?? Inbox;
   const fields = Object.entries(s.data).filter(([k, v]) => v && !HIDE.has(k));
@@ -150,6 +187,7 @@ function Person({ s, back, showForm, connected }: { s: Submission; back: string;
             {s.email}
             {s.phone && ` · ${s.phone}`}
           </p>
+          {s.form === CHECKIN_FORM && <CheckinProgress s={s} all={all} />}
           {fields.length > 0 && (
             <dl className="mt-4 grid gap-x-6 gap-y-2.5 rounded-2xl bg-bone/70 p-4 text-[0.92rem] sm:grid-cols-[minmax(9rem,auto)_1fr]">
               {fields.map(([k, v]) => (
@@ -527,7 +565,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           {other ? null : rows.length === 0 ? (
             <p className={`${card} mt-4 p-6 text-plum-700`}>{q ? "No one matches that search." : "No one here yet. They'll appear the moment someone fills out the form."}</p>
           ) : (
-            <ul className="mt-4 space-y-3">{rows.map((s) => <Person key={s.id} s={s} back={back} showForm={!form} connected={emailMode() !== "off"} />)}</ul>
+            <ul className="mt-4 space-y-3">{rows.map((s) => <Person key={s.id} s={s} back={back} showForm={!form} connected={emailMode() !== "off"} all={all} />)}</ul>
           )}
         </main>
 

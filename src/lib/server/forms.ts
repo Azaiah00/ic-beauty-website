@@ -6,6 +6,7 @@
 import { SITE_URL, business } from "@/lib/site";
 import { funnel } from "@/lib/funnel";
 import type { Submission } from "./store";
+import { RATINGS, CHECKIN_FORM } from "@/lib/circleCheckin";
 
 const U = (p: string) => `${SITE_URL}${p}`;
 const BOOK = U("/book");
@@ -223,6 +224,25 @@ export const FORMS: Record<string, FormDef> = {
             heading: `Thank you, ${first(s)}.`,
             paragraphs: [`Your request for <strong>${s.data.product || "your guide"}</strong> came through. I'll send your secure checkout link personally.`],
           },
+  },
+  // The H.A.I.R. Circle 5-Minute Check-In (/circle/check-in), pinned for members inside the Circle on Skool.
+  // Members fill it in before the program and again at Day 90; the dashboard lines the two up.
+  [CHECKIN_FORM]: {
+    label: "H.A.I.R. Circle check-ins",
+    tab: "Check-ins",
+    required: ["name", "email", "check-in", ...RATINGS.map((r) => r.key)],
+    group: "Website: H.A.I.R. Circle members",
+    statuses: ["New", "Reviewed", "Followed up"],
+    confirmation: (s) => ({
+      subject: s.data["check-in"] === "Day 90" ? "Your Day 90 check-in is saved" : "Your H.A.I.R. Circle check-in is saved",
+      heading: `${first(s)}, thank you for checking in.`,
+      paragraphs: [
+        s.data["check-in"] === "Day 90"
+          ? "Your <strong>Day 90</strong> check-in is saved. Look back at where you started. That growth is yours, and I'm so proud of you."
+          : "Your <strong>starting</strong> check-in is saved. Keep these numbers close. At Day 90 we'll look back together at how far you've come.",
+        "Your scores: " + RATINGS.map((r) => `${r.short} <strong>${s.data[r.key] || "-"}</strong>/10`).join(" &middot; "),
+      ],
+    }),
   },
   newsletter: {
     label: "Newsletter sign-ups",
