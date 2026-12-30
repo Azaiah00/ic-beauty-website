@@ -14,7 +14,7 @@ export const bioPage = {
   video: {
     src: "/videos/iisha-links-loop.mp4",
     poster: "/images/iisha-links-poster.jpg",
-    label: "Silent preview of Iisha's masterclass, YouTube show and discovery calls",
+    label: "Trailer for Iisha's masterclass, YouTube show and discovery calls",
   },
   /** The gold button at the top. */
   main: { show: true, title: "Free Red Flags Checklist", sub: "A 5-minute hair health self-check", href: `/hair-love${from}`, image: "/images/bio-checklist.webp" },
