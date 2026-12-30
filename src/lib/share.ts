@@ -16,6 +16,12 @@ export const shareCards: Record<string, Share> = {
     image: "/og/demo.jpg",
     alt: "Demo walkthrough of the I.C. Beauty funnels and member portal",
   },
+  "/iisha": {
+    title: "Iisha C. Silver: pick your door",
+    description: "Free live masterclass, Beyond the Hair on YouTube, discovery calls and the free Red Flags checklist.",
+    image: "/og/iisha.jpg",
+    alt: "Three open doors showing Iisha C. Silver: masterclass, YouTube and discovery call",
+  },
   "/event": {
     title: "So glad we met: start here with Iisha",
     description: "Request your complimentary 15-minute discovery call, or grab the free Hair Health Red Flags checklist.",

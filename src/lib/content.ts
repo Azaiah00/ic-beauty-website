@@ -395,7 +395,7 @@ export const hubItems: HubItem[] = [
     type: "Video series",
     price: "Free",
     blurb: "Iisha's video series: honest conversations on hair, health, and holistic solutions for a better life.",
-    href: "https://www.youtube.com/@i.c.beauty1561",
+    href: "https://www.youtube.com/@i.c.beauty",
     cta: "Watch the series",
   },
 ];

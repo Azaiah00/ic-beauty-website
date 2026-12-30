@@ -54,7 +54,7 @@ export const links = {
   tiktok: "https://www.tiktok.com/@icbeautybrand", // as written by Iisha in her Nov 2026 newsletter
   facebook: "https://www.facebook.com/giftedhands804",
   instagramLegacy: "https://www.instagram.com/giftedhands804",
-  youtube: "https://www.youtube.com/@i.c.beauty1561",
+  youtube: "https://www.youtube.com/@i.c.beauty",
   youtubeChannel: "https://www.youtube.com/channel/UCbFR_jMa2G41eYhljQE_fYw",
   // Stan store retired (2026-10-30): every product now sells on-site at /shop (see src/lib/products.ts).
   /**

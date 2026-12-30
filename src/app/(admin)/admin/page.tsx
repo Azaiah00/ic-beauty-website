@@ -272,7 +272,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const pilotFollowed = pilot.filter((s) => s.status !== "New").length;
   const pilotPaid = pilot.filter((s) => s.status === "Paid" || s.status === "Accepted").length;
   const optin = by("hair-love-optin");
-  const SOURCES: [RegExp, string][] = [[/tiktok/i, "TikTok"], [/insta|ig\b/i, "Instagram"], [/facebook|fb\b/i, "Facebook"], [/google/i, "Google"], [/friend|referr?al|told me/i, "A friend"], [/client/i, "Current client"], [/event|banner|qr/i, "Events"]];
+  const SOURCES: [RegExp, string][] = [[/tiktok/i, "TikTok"], [/insta|ig\b/i, "Instagram"], [/facebook|fb\b/i, "Facebook"], [/google/i, "Google"], [/friend|referr?al|told me/i, "A friend"], [/client/i, "Current client"], [/event|banner|qr/i, "Events"], [/^bio\b/i, "Link in bio"]];
   const sourceOf = (s: Submission) => {
     const raw = [s.data["utm-source"], s.data["heard-from"], s.data.referrer].filter(Boolean).join(" ");
     return SOURCES.find(([re]) => re.test(raw))?.[1] ?? (raw ? "Other" : "Direct / unknown");
